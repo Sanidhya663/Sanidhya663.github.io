@@ -1,8 +1,14 @@
+'use client'
 import ChatInput from "@/components/chat/ChatInput";
 import ChatSidebar from "@/components/chat/ChatSidebar";
 import Image from "next/image";
 
 export default function Home() {
+
+  const isLoading = false;
+  const handleSendMessage = async(message:string) => {
+
+  }
   return (
     <div className="flex h-screen">
       <ChatSidebar />
@@ -16,10 +22,10 @@ export default function Home() {
               Hi, I'm Deepseek.
             </h2>
           </div>
-          <p className="text-center text-muted-foreground">How can I help you today?</p>
+          <p className="text-center text-muted-foreground">What's your agenda today?</p>
         </div>
         <div className="fixed left-0 top-30 right-0 bottom-0 mx-auto flex px-4 justify-center items-center">
-          <ChatInput />
+          <ChatInput onSubmit={handleSendMessage} isLoading={isLoading}/>
         </div>
       </div>
     </div>

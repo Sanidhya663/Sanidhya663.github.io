@@ -3,11 +3,13 @@ import { useRouter, usePathname } from 'next/navigation';
 import React, { useState } from 'react'
 import { isToday, isYesterday, subDays, isAfter } from 'date-fns';
 import Link from 'next/link';
-import { Menu, MessageSquarePlus, PanelLeft, Trash2 } from 'lucide-react';
+import { LogOut, Menu, MessageSquarePlus, PanelLeft, Smartphone, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 import { ScrollArea } from '../ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
 interface Chat {
@@ -24,7 +26,14 @@ interface SidebarSectionProps {
 const ChatSidebar = () => {
     const pathname = usePathname();
     const router = useRouter();
-    const chats: Chat[] = [];
+    const chats: Chat[] = [{
+        _id: "gqwfiuh"
+    }];
+    const user = {
+        name: "sanidhya",
+        profilePicture: "",
+        email: "sanidhyaj563@gmail.com"
+    }
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const isChatLoading = false;
 
@@ -52,7 +61,11 @@ const ChatSidebar = () => {
         } else {
             olderChats.push(chat)
         }
-    })
+    });
+
+    const handleLogout = () => {
+
+    }
 
 
     const SidebarSection = ({ title, chats, pathname }: SidebarSectionProps) => {
@@ -148,6 +161,59 @@ const ChatSidebar = () => {
                     )}
 
                 </ScrollArea>
+
+                <div className='sticky bottom-0 bg-[#f7f7ff]'>
+                    <div className='border-t- p-4'>
+                        <Button variant='outline' className='w-full justify-start gap-2'>
+                            <Smartphone className='h-4 w-4' />
+                            Get App
+                            <span className='ml-auto rounded bg-blue-600 px-1.5 py-0.5 text-xs text-white'>NEW</span>
+                        </Button>
+                    </div>
+                    <div className='border-t p-4'>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant='ghost' className='w-full justify-start gap-3 px-3 py-6 hover:bg-gray-100'>
+                                    <Avatar className='h-8 w-8'>
+                                        <AvatarImage src={user.profilePicture} />
+                                        <AvatarFallback>
+                                            {user?.name?.charAt(0).toUpperCase()}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <div className='flex flex-col items-start'>
+                                        <span className='text-sm font-medium text-gray-800 truncate max-w-[160px]'>
+                                            My Profile
+                                        </span>
+                                    </div>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className='w-64 p-2 rounded-xl shadow-lg border border-gray-200' align='start' side='top'>
+                                <div className='flex items-center gap-3 p-3 border-b border-gray-100'>
+                                    <Avatar className='h-10 w-10'>
+                                        <AvatarImage src={user.profilePicture} />
+                                        <AvatarFallback>
+                                            {user?.name?.charAt(0).toUpperCase()}
+                                        </AvatarFallback>
+                                    </Avatar>
+
+                                    <div className='flex-1 min-w-0'>
+                                        <p className='text-sm font-medium text-gray-900 trancuate'>{user.name}</p>
+                                        <p className='text-xs text-gray-500 trancuate'>{user.email}</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <DropdownMenuItem className='flex items-center mt-2 gap-2 p-3 rounded-lg cursor-pointer text-red-600 hover:bg-red-50 focus:bg-red-100'
+                                        onClick={handleLogout}
+                                    >
+                                        <LogOut className='h-4 w-4' />
+                                        <span className='text-sm'>Logout</span>
+                                    </DropdownMenuItem>
+                                </div>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                </div>
             </div>
         );
     }
@@ -158,7 +224,7 @@ const ChatSidebar = () => {
                 <Sheet>
                     <SheetTrigger asChild>
                         <Button variant='ghost' size='icon'>
-                            <Menu className='h-5 w-5'/>
+                            <Menu className='h-5 w-5' />
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="left" className='w-72'>
@@ -171,26 +237,26 @@ const ChatSidebar = () => {
                 <div className='text-2xl font-semibold text-gray-700 mx-auto'>
                     deepseek
                 </div>
-                <div className='w-10'/>
+                <div className='w-10' />
             </div>
             <div className='hidden md:block'>
-                <div className={cn("fixed top-0 bottom-0 left-0 z-40 transition-all duration-300" , sidebarOpen ? 'w-72' : "w-0") }>
-                    {sidebarOpen && <SidebarContent/>}
+                <div className={cn("fixed top-0 bottom-0 left-0 z-40 transition-all duration-300", sidebarOpen ? 'w-72' : "w-0")}>
+                    {sidebarOpen && <SidebarContent />}
 
                     {!sidebarOpen && (
                         <div className='fixed top-0 left-4 z-50'>
                             <Button
-                            variant='ghost'
-                            size='icon'
-                            onClick={() => setSidebarOpen(true)}
+                                variant='ghost'
+                                size='icon'
+                                onClick={() => setSidebarOpen(true)}
                             >
-                                <Menu className='h-5 w-5'/>
+                                <Menu className='h-5 w-5' />
                             </Button>
                         </div>
                     )}
                 </div>
             </div>
-            <div className='h-16 md:hidden'/>
+            <div className='h-16 md:hidden' />
         </>
     )
 }
